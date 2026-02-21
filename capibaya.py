@@ -8,6 +8,8 @@ import ipaddress
 from typing import Dict, List, Optional, Tuple, Set
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import threading
+import os
+from PIL import Image, ImageTk
 
 
 # ==================== DATABASE SCANNER ====================
@@ -1047,32 +1049,59 @@ class CapibayaApp:
         self.root.title("🦫 Capibaya - Database Tools Suite")
         self.root.geometry("800x700")
 
+        # Cargar logo
+        logo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.png")
+        pil_img = Image.open(logo_path)
+
+        # Icono de ventana y barra de tareas (incluye minimizado)
+        icon_img = ImageTk.PhotoImage(pil_img.resize((32, 32), Image.LANCZOS))
+        self.root.iconphoto(True, icon_img)
+        self._icon_img = icon_img  # mantener referencia
+
+        # Logo para el header
+        header_logo_img = ImageTk.PhotoImage(pil_img.resize((54, 54), Image.LANCZOS))
+        self._header_logo_img = header_logo_img  # mantener referencia
+
         # Configurar estilo
         style = ttk.Style()
         style.theme_use('clam')
 
         # Header
-        header_frame = tk.Frame(root, bg='#2c3e50', height=80)
+        header_frame = tk.Frame(root, bg='#2c3e50', height=90)
         header_frame.pack(fill=tk.X)
         header_frame.pack_propagate(False)
 
+        # Contenedor centrado del header
+        header_inner = tk.Frame(header_frame, bg='#2c3e50')
+        header_inner.pack(expand=True)
+
+        logo_label = tk.Label(
+            header_inner,
+            image=header_logo_img,
+            bg='#2c3e50'
+        )
+        logo_label.pack(side=tk.LEFT, padx=(0, 12), pady=10)
+
+        header_text_frame = tk.Frame(header_inner, bg='#2c3e50')
+        header_text_frame.pack(side=tk.LEFT)
+
         title = tk.Label(
-            header_frame,
-            text="🦫 Capibaya",
+            header_text_frame,
+            text="Capibaya",
             font=('Arial', 24, 'bold'),
             bg='#2c3e50',
             fg='white'
         )
-        title.pack(pady=10)
+        title.pack(anchor=tk.W)
 
         subtitle = tk.Label(
-            header_frame,
+            header_text_frame,
             text="Database Tools Suite - DB Scanner, Network Scanner & Connection Tester",
             font=('Arial', 10),
             bg='#2c3e50',
             fg='#ecf0f1'
         )
-        subtitle.pack()
+        subtitle.pack(anchor=tk.W)
 
         # Notebook (pestañas)
         self.notebook = ttk.Notebook(root)
@@ -1093,13 +1122,24 @@ class CapibayaApp:
         self.tester = ConnectionTesterTab(tester_tab)
 
         # Footer
-        footer = tk.Label(
-            root,
+        footer_frame = tk.Frame(root)
+        footer_frame.pack(fill=tk.X, pady=(0, 5))
+
+        footer_left = tk.Label(
+            footer_frame,
             text="v3.0 - Herramientas para diagnóstico de bases de datos | Scanner de Red Local Seguro",
             font=('Arial', 8),
             fg='#95a5a6'
         )
-        footer.pack(pady=5)
+        footer_left.pack(side=tk.LEFT, padx=10)
+
+        footer_right = tk.Label(
+            footer_frame,
+            text="Made by @cisnerosnow",
+            font=('Arial', 8),
+            fg='#95a5a6'
+        )
+        footer_right.pack(side=tk.RIGHT, padx=10)
 
 
 def main():

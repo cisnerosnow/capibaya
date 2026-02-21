@@ -1,5 +1,9 @@
 # Capibaya - Database Tools Suite 🦫
 
+<p align="center">
+  <img src="logo.png" alt="Capibaya Logo" width="160"/>
+</p>
+
 [![Python Version](https://img.shields.io/badge/python-3.7%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)](https://github.com)
